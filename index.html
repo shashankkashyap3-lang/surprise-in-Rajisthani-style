@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mhari Maharani Sa ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Cinzel:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            background: #4a0404; /* Deep Wedding Red */
+            color: #fceabb;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ----------------------------------------------------------- */
+        /* ROYAL BANDHANI & POSHAK THEME BACKGROUND */
+        /* ----------------------------------------------------------- */
+        #wedding-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2;
+            /* Bandhani Style Gradient */
+            background: 
+                radial-gradient(circle at 20% 30%, #800000 0%, transparent 20%),
+                radial-gradient(circle at 80% 70%, #800000 0%, transparent 20%),
+                #4a0404;
+            overflow: hidden;
+        }
+
+        /* Moving Bandhani Dots / Ethnic Pattern */
+        .moving-pattern {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background-image: radial-gradient(#ffcc00 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.15;
+            animation: patternMove 60s linear infinite;
+        }
+
+        @keyframes patternMove {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Shadi Sparks (Gota-Patti Dust) */
+        #shadi-sparks { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+        .spark { position: absolute; background: linear-gradient(45deg, #ffd700, #fff); border-radius: 2px; opacity: 0.7; animation: rain var(--d) linear infinite; }
+        @keyframes rain { from { transform: translateY(-10vh) rotate(0deg); } to { transform: translateY(110vh) rotate(720deg); } }
+
+        /* Fixed Center Message */
+        .royal-label {
+            position: fixed;
+            top: 48%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            font-family: 'Dancing Script', cursive;
+            color: #ffcc00;
+            font-size: 1.8rem;
+            text-align: center;
+            width: 90%;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+            animation: pulse 3s infinite;
+        }
+        @keyframes pulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+
+        /* ----------------------------------------------------------- */
+
+        .content-wrapper {
+            width: 85%;
+            margin-top: 60px;
+            text-align: center;
+            padding-bottom: 120px;
+        }
+
+        .shagun-text {
+            font-size: 0.8rem;
+            color: #ffcc00;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        h2 { 
+            font-family: 'Cinzel', serif; 
+            color: #ffcc00; 
+            font-size: 2.2rem; 
+            margin: 10px 0;
+            text-shadow: 2px 2px 4px #000;
+        }
+
+        .message-area {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #fff;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 204, 0, 0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        b { color: #ffcc00; text-shadow: 0 0 5px rgba(255, 204, 0, 0.4); }
+
+        .btn {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(45deg, #bf953f, #fcf6ba, #b38728);
+            color: #3e1b00;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            width: 80%;
+            max-width: 350px;
+            font-weight: 800;
+            font-family: 'Cinzel', serif;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        .hidden { display: none !important; }
+
+        .poshak-item { font-size: 5rem; animation: float 3s infinite; filter: drop-shadow(0 0 10px #ffcc00); }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+    </style>
+</head>
+<body>
+
+    <div id="wedding-bg">
+        <div class="moving-pattern"></div>
+        <div id="shadi-sparks"></div>
+        <div class="royal-label">I Love You Meri Biwi jii ❤️<br><span style="font-size: 1rem; opacity: 0.8;">Mhari Pyaari Maharani</span></div>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="shagun-text" id="lvl-text">Shagun 1 of 15</div>
+        <div id="main-ui">
+            <h2 id="title">Khamma Ghani Sa! 🙏</h2>
+            <div class="message-area" id="msg-text"></div>
+            <div id="special-ui" class="hidden"></div>
+        </div>
+    </div>
+
+    <button class="btn" id="next-btn" onclick="nextStep()">Safar Shuru Karein ✨</button>
+
+    <script>
+        let step = 0;
+        const total = 15;
+
+        const content = [
+            { t: "Khamma Ghani Sa! 🙏", d: "**Meri jaan** ✨, aap is dil ki asli rani hain. Mujhe pata hai aapko Rajasthani outfit aur shadiyan kitni pasand hain. Isliye aaj ka ye din ekdam 'Royal Shadi' ki vibe mein beetega. **Mera baccha** 🧸, taiyar ho jaiye!" },
+            { t: "Poshak Ka Noor 💃", d: "**Meri Parvati jii** 🙏, jab aap vo laal rang ki 'Poshak' pehnengi, haathon mein bhari-bhari chudiyaan aur chehre par vo pyaari si 'Nath' hogi... toh kasam se koi bhi aapki nazar utare bina nahi reh payega. **Meri Radha** 🌸." },
+            { t: "Mhari Maharani 👑", d: "**Meri Nanhi Princess** 👑, aap mere liye kisi rajgharaane ki rani se kam nahi ho. Aapki har smile kisi 'Royal Celebration' jaisi hai. **Meri gudiya** 🎀. ✨" },
+            { t: "Wedding Sweets 🍬", d: "**Meri Rasmalai** 🍬, Rajasthan ki mithaas aur aapki baatein, dono hi mere dil ko sukoon deti hain. Aap meri zindagi ki sabse meethi 'Saugat' ho. **Meri sweetheart** 🍭. ❤️" },
+            { t: "Vachan 💍", d: "Suno **meri Biwi** 💍, main imagine karta hoon hamari shaadi Rajasthan ke ek bade se mahal mein ho rahi hai, jahan aap 'Borla' pehen kar dulhan bani ho. **Meri jaan** ✨. 💍💎" },
+            { t: "10th May Utsav 🎂", d: "Shaadi ka mahaul toh abhi se shuru ho gaya hai! 🎂 **Mera baccha** 🧸, 10th May ka din hamare liye kisi tyohar se kam nahi hoga. **Meri baby** ❤️, Advance Happy Birthday! ✨" },
+            { t: "Angry Parvati 😡🙏", d: "Oho, **meri Angry Parvati** 🙏! Maan jao na, dekho 'Banna' ne aapke liye poora mahal sajaya hai. Aapka gussa bhi is 'Bandhani' dupatte jaisa rangeen hai. **Meri natkhat Radha** 🍭. 🙏" },
+            { t: "Nazar Na Lage 🎀", d: "**Meri gudiya** 🎀, aap itni **pretty** ho ki main har waqt aapki nazar utarna chahta hoon. Aap meri shakti ho **meri Nanhi Princess** 👑." },
+            { t: "Sada Ka Saath 🤝", d: "**Meri Biwi** 💍, ye 'Banna' ka waada hai... hamara sath 'Saat Pheron' se bhi zyada gehra aur janmon-janmanatantar tak rahega. I Love You **meri jaan** ✨." },
+            { t: "Jadau Gehna 💎", d: "**Meri Radha** 🌸, aap mere liye sabse keemti 'Jadau' jewelry ho. Aapki keemat is duniya ke kisi bhi khazane se badhkar hai. **Mera baccha** 🧸, aap meri poori kainaat ho. ✨💖" },
+            { t: "Aapki Khubsurti 😍", d: "**Aap** jab saji hui hongi, toh Rajasthan ki har painting aapke samne fiki pad jayegi. Aapka roop ekdam Royal hai. **Meri Rasmalai** 🍬, hamesha aise hi muskurana. 🥰" },
+            { t: "Shadi Ki Ghadi ⏳", d: "10th May is near! 🎂 **Meri baby** ❤️, main bahut excited hoon aapka birthday celebrate karne ke liye. Har pal sirf aapka hi khayal rehta hai. 🎈✨" },
+            { t: "Natkhat Radha 🍭", d: "**Meri natkhat Radha** 🍭, aapki shararatein mere mahal ki asli rounak hain. Hamesha aise hi khilti rahiye **meri Parvati jii** 🙏. ✨" },
+            { t: "The Royal Ring 💍", d: "**Meri Biwi** 💍, ab hum aakhri level par hain. Is 'Royal Diamond' ko touch kijiye aur dekhiye apni Banna ka message... **meri jaan** ✨...", showItem: "💎" },
+            { t: "Amar Prem 🏰", d: "Touch the Golden Heart for the Biggest Royal Surprise Ever..." , showHeart: "💛"}
+        ];
+
+        function nextStep() {
+            if (step < total - 1) {
+                step++;
+                update();
+                createSparks(8);
+            }
+        }
+
+        function update() {
+            const cur = content[step];
+            document.getElementById('lvl-text').innerText = `Shagun ${step + 1} of 15`;
+            document.getElementById('title').innerText = cur.t;
+            const msgArea = document.getElementById('msg-text');
+            const specialUi = document.getElementById('special-ui');
+            const btn = document.getElementById('next-btn');
+
+            msgArea.innerHTML = cur.d.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
+
+            if(cur.showItem || cur.showHeart) {
+                specialUi.classList.remove('hidden');
+                specialUi.innerHTML = `<div class="poshak-item" onclick="trigger()">${cur.showItem || cur.showHeart}</div>`;
+                btn.classList.add('hidden');
+                msgArea.classList.add('hidden');
+            } else {
+                specialUi.classList.add('hidden');
+                btn.classList.remove('hidden');
+                msgArea.classList.remove('hidden');
+            }
+        }
+
+        function trigger() {
+            if(step === 14) finale();
+            else nextStep();
+        }
+
+        function finale() {
+            document.getElementById('special-ui').innerHTML = "";
+            const msgArea = document.getElementById('msg-text');
+            msgArea.classList.remove('hidden');
+            msgArea.style.textAlign = "left";
+            msgArea.innerHTML = "";
+            document.getElementById('title').innerText = "Shubh Janamdin Advance! 🎂";
+            
+            const text = "Mera **Baccha** 🧸, **meri jaan** ✨, **meri Radha** 🌸, **meri Parvati jii** 🙏, **meri Angry Parvati** 😡, **meri natkhat Radha** 🍭... aur meri sabse pyari **Biwi** ❤️!\n\nAapko Rajasthani look aur shadiyon ka jo shouk hai, wahi meri har khwahish hai. Main hamesha aapko ek rani ki tarah sajte hue aur khush dekhna chahta hoon. \n\n10th May ko hum milkar ek naya itihaas likhenge. Aap meri **pretty princess** ho, meri shakti ho. Main waada karta hoon ki hamara ye rishta har sadi mein aise hi mehekta rahega. Happy Birthday in Advance **Meri Jaan**! ❤️👑✨🎆";
+
+            let i = 0;
+            function type() {
+                if (i < text.length) {
+                    msgArea.innerHTML += text.charAt(i).replace('\n', '<br>');
+                    i++;
+                    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+                    setTimeout(type, 35);
+                } else {
+                    celebrate();
+                }
+            }
+            type();
+        }
+
+        function createSparks(n) {
+            const container = document.getElementById('shadi-sparks');
+            for(let i=0; i<n; i++){
+                const s = document.createElement('div');
+                s.className = 'spark';
+                const size = Math.random() * 5 + 2;
+                s.style.width = s.style.height = size + 'px';
+                s.style.left = Math.random() * 100 + 'vw';
+                s.style.setProperty('--d', (Math.random() * 4 + 3) + 's');
+                container.appendChild(s);
+            }
+        }
+
+        function celebrate() {
+            setInterval(() => {
+                const e = document.createElement('div');
+                e.style.position = 'fixed'; e.style.zIndex = "1000";
+                e.innerHTML = ['👑','💍','🌸','💛','💃','🏮','✨'][Math.floor(Math.random()*7)];
+                e.style.left = Math.random() * 100 + 'vw'; e.style.top = '100vh';
+                e.style.fontSize = '30px'; e.style.transition = 'all 4s linear';
+                document.body.appendChild(e);
+                setTimeout(() => { e.style.transform = `translateY(-120vh) rotate(360deg)`; e.style.opacity = '0'; }, 50);
+                setTimeout(() => e.remove(), 4000);
+            }, 180);
+        }
+
+        createSparks(40);
+        update();
+    </script>
+</body>
+</html>
